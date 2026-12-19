@@ -1,0 +1,29 @@
+Meeting Title: Final Year Capstone Project Review & Evaluation Committee
+Date: November 12, 2026
+Department: Computer Science and Engineering
+Evaluation Panel: Dr. Robert Vance (Internal Guide & Chair), Prof. Ananya Roy (External Subject Matter Expert), Prof. Kevin Murphy (Committee Member)
+Student Presenters: Rahul Sharma, Sneha Rao
+
+Dr. Robert Vance: Good afternoon panel members and students. We are convening for the Phase-2 viva and evaluation of the project titled "Intelligent Meeting Summarization and Multimodal Insights Engine". Rahul and Sneha, you have fifteen minutes to present your architectural design, NLP methodology, and live demonstration, followed by questions. Please begin.
+
+Rahul Sharma: Thank you Dr. Vance and esteemed panel. Our project addresses the problem of information overload in virtual enterprise meetings. We have developed a complete pipeline that ingests multimodal audio recordings, generates transcripts with OpenAI Whisper, and executes a dual-engine summarization framework combining graph-based TextRank and transformer-based abstractive models.
+
+Prof. Ananya Roy: Rahul, can you elaborate on your mathematical formulation of the TextRank algorithm? How do you calculate edge weights in the sentence graph?
+
+Rahul Sharma: Certainly, Professor. Each sentence is represented as a vertex in an undirected weighted graph. The edge weight between sentence Si and sentence Sj is computed using cosine similarity across normalized TF-IDF vector embeddings. We then apply the PageRank power iteration algorithm with a damping factor d of 0.85 until vertex score convergence within a tolerance of 10^-4. Sentences with the highest stationary probabilities are selected as the extractive summary.
+
+Prof. Kevin Murphy: That is a solid mathematical foundation. However, how do you handle very long meetings where transcripts exceed the context window of transformer models like BART or T5?
+
+Sneha Rao: That was indeed one of our primary technical challenges, Prof. Murphy. To resolve context limits, we designed a semantic sliding-window chunking strategy. Long transcripts are partitioned into overlapping chunks of 800 tokens with a 150-token stride to preserve discourse continuity. Each chunk is processed by the transformer pipeline, and the intermediate summaries are aggregated and synthesized into a coherent final executive summary.
+
+Prof. Ananya Roy: How did you evaluate the quality of your summaries quantitatively? Did you compare extractive against abstractive results?
+
+Sneha Rao: Yes, we evaluated our system across twenty benchmark meetings using standard ROUGE metrics: ROUGE-1, ROUGE-2, and ROUGE-L. Our abstractive model achieved an average ROUGE-1 F1-score of 0.44 and ROUGE-L of 0.39, while TextRank achieved ROUGE-1 of 0.41. In addition, we tracked the Compression Ratio, which averaged 78%, reducing a 40-minute transcript into a readable 3-minute executive brief.
+
+Dr. Robert Vance: What about action items and sentiment tracking? Can you demonstrate how the system extracts accountability matrices?
+
+Rahul Sharma: As demonstrated in our interface, we employ part-of-speech tag patterns and modal verb analysis combined with named entity recognition. The system automatically identifies tasks, assigns owners, and flags dates and deadlines.
+
+Prof. Ananya Roy: This is an exemplary final year implementation. The integration of classical NLP alongside modern transformers and automated evaluation metrics demonstrates thorough academic depth. My recommendation is to submit this research work to an IEEE student conference.
+
+Dr. Robert Vance: Excellent work Rahul and Sneha. For your final submission by December 1, please ensure your project report includes the comparative ablation tables, the ROUGE score distribution boxplots, and user study feedback. Meeting adjourned.

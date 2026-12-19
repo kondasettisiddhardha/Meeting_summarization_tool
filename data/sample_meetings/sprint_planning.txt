@@ -1,0 +1,35 @@
+Meeting Title: AI Platform Engineering - Sprint 14 Planning & Architecture Sync
+Date: October 24, 2026
+Chairperson: Sarah Chen (Engineering Lead)
+Attendees: Sarah Chen, David Miller (Senior Backend Dev), Priya Patel (ML Engineer), Alex Wong (DevOps Engineer), Marcus Brody (Product Manager)
+
+Sarah Chen: Good morning everyone, let us kick off the Sprint 14 planning and architecture sync. We have three key agenda items today: first, reviewing our latency bottleneck in the real-time inference service; second, migration to the new container cluster; and third, assigning ownership for our end-of-quarter deliverables. Marcus, could you start us off with product priorities?
+
+Marcus Brody: Thanks Sarah. From the product side, customer feedback from enterprise pilots showed that transcription delay exceeds our SLA of 2.5 seconds on mobile clients. Our priority for this sprint is bringing end-to-end response time down to under 1.5 seconds. If we achieve this, two tier-1 financial enterprise clients have committed to signing contracts before December 15.
+
+David Miller: Regarding the latency bottleneck, I profiled the backend gateway over the weekend. The primary culprit is not the neural model inference itself; rather, it is the synchronous audio chunk ingestion and uncompressed payload serialization. If we switch to WebSocket streaming with gRPC and Protocol Buffers, we can cut transport overhead by at least 45%.
+
+Priya Patel: I agree with David. Furthermore, on the ML side, we can upgrade the speech recognition model from standard Whisper-small to a quantized int8 Whisper-base or distil-whisper pipeline. In our local benchmarks, quantized distil-whisper reduced GPU memory consumption by 35% and accelerated token generation by nearly 2x with less than a 1% degradation in Word Error Rate.
+
+Sarah Chen: That is a substantial improvement. Let us make that an architectural decision. Priya, can you prepare the comparative benchmark report on quantized models by Wednesday, October 28?
+
+Priya Patel: Absolutely, I will have the benchmark metrics, WER comparison, and latency profiles documented and shared on Confluence by Wednesday afternoon.
+
+Alex Wong: On the DevOps front, our Kubernetes cluster migration on AWS is currently 80% complete. However, we encountered ingress controller timeout issues during high concurrency testing last Thursday. I need David's help to align the keep-alive timeout headers in the FastAPI microservice.
+
+David Miller: Sure thing Alex. Let us sync right after this meeting. I will update the FastAPI keep-alive and CORS configuration by 3:00 PM today, October 24.
+
+Sarah Chen: Great teamwork. What is our status on the automated continuous integration pipeline and security vulnerability scanning?
+
+Alex Wong: We need to integrate Trivy container scanning into GitHub Actions. I will take responsibility for configuring the Trivy scanner and updating the CI pipeline by Friday, October 30.
+
+Marcus Brody: One final note: our documentation for external developer APIs is outdated. Developers are raising support tickets regarding authentication token expiration.
+
+Sarah Chen: Good catch, Marcus. Marcus, please draft the updated API authentication guide and review it with David by next Monday, November 2.
+
+Sarah Chen: To summarize our key decisions and next steps:
+First, we are transitioning our inference ingestion to WebSockets with gRPC.
+Second, Priya will deploy the quantized distil-whisper model pipeline.
+Third, Alex and David are resolving the Kubernetes ingress keep-alive configuration today.
+Fourth, updated API documentation will be published next week.
+Let us reconvene on Thursday for the mid-sprint progress check. Thank you everyone!

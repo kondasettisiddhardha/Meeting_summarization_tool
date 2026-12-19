@@ -1,0 +1,29 @@
+Meeting Title: Q3 Executive Strategy & Growth Review
+Date: August 18, 2026
+Attendees: Elena Rostova (Chief Operating Officer), Daniel Kim (Chief Technology Officer), Lisa Gomez (VP of Marketing), Ryan Thorne (Chief Financial Officer)
+
+Elena Rostova: Welcome everyone to our Q3 Executive Strategy session. Today our main goals are reviewing our second-quarter operating performance, allocating the expansion budget for international markets, and agreeing on key milestones for our AI productivity platform launch. Ryan, please lead us through the financial numbers.
+
+Ryan Thorne: Thanks Elena. Looking at Q2 financial results, our overall revenue grew 24% year-over-year to $4.2 million, beating our forecast by 6%. Operating expenses were kept tight, resulting in positive free cash flow of $620,000 for the quarter. However, customer acquisition cost rose by 14% due to heightened bidding competition in paid digital advertising channels.
+
+Lisa Gomez: On marketing, to counter rising CAC, we are shifting 40% of our marketing budget toward organic inbound content marketing, technical webinars, and co-marketing partnerships with cloud infrastructure providers. We anticipate this will lower customer acquisition costs by 22% over the next two quarters.
+
+Daniel Kim: From the engineering and product side, our core infrastructure has achieved 99.98% uptime over the past 90 days. Our enterprise AI assistant beta is currently being trialed by 35 corporate customers. The primary feature request is deeper integration with Microsoft Teams, Google Workspace, and Slack.
+
+Elena Rostova: That matches our enterprise sales feedback. Daniel, what is the timeline to deliver native Google Workspace and Slack integrations?
+
+Daniel Kim: If we dedicate a focused team of three senior engineers, we can complete the Slack integration by September 15, and the Google Workspace add-on by October 10.
+
+Ryan Thorne: The proposed financial budget allocates $350,000 for server infrastructure expansion and $180,000 for European GDPR compliance certification. Does the committee approve this capital allocation?
+
+Elena Rostova: Yes, the budget allocation is approved unanimously.
+
+Lisa Gomez: I will coordinate with Daniel's team to plan the global launch campaign for October 15 to coincide with the major tech expo in London.
+
+Elena Rostova: Perfect. Here are the agreed action items:
+1. Ryan to finalize Q2 financial filings and release the investor update letter by August 25.
+2. Lisa to present the revised organic marketing roadmap with partner targets by September 1.
+3. Daniel to deliver the native Slack integration by September 15.
+4. Elena to sign off on European GDPR compliance paperwork with external legal counsel by September 10.
+
+Thank you everyone. We will meet next month to review progress against these targets.
