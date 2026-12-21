@@ -1358,6 +1358,8 @@ class TestJobCancellation(unittest.TestCase):
             try:
                 def _run_concurrent_upload_and_cancel(entered_evt: threading.Event, form_data: dict, filename: str) -> tuple:
                     resp_box = []
+                    with api_mod._JOBS_LOCK:
+                        before_ids = set(api_mod.JOBS.keys())
 
                     def _do_up():
                         resp_box.append(
@@ -1375,9 +1377,9 @@ class TestJobCancellation(unittest.TestCase):
                         active_ids = [
                             k
                             for k, v in api_mod.JOBS.items()
-                            if v.get("status") not in {"done", "failed", "cancelled"}
+                            if k not in before_ids and v.get("status") not in {"done", "failed", "cancelled"}
                         ]
-                    self.assertEqual(len(active_ids), 1, f"Expected 1 active job, found {api_mod.JOBS}")
+                    self.assertEqual(len(active_ids), 1, f"Expected 1 new active job, found {active_ids}")
                     jid = active_ids[0]
                     c_resp = client.post(f"/api/jobs/{jid}/cancel")
                     up_th.join(timeout=10.0)
