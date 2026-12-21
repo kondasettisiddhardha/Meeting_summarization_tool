@@ -116,9 +116,7 @@ brevora/
 ├── tests/
 │   ├── test_pipeline.py        # Unit tests for NLP, evaluation and export
 │   ├── test_whisper_audio.py   # Synthetic-audio test for transcription
-│   └── eval_rag.py             # RAG question-answering evaluation
-├── legacy_streamlit/
-│   └── app.py                  # Original Streamlit UI
+│   └── eval_rag.py             # RAG question-answering evaluation            
 ├── requirements.txt
 └── .env.example
 ```
@@ -169,10 +167,6 @@ npm run dev
 ```
 Open `http://localhost:5173`.
 
-### Legacy Streamlit version
-```bash
-streamlit run legacy_streamlit/app.py
-```
 
 ---
 
